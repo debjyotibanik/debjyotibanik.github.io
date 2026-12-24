@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Debjyoti Banik</title>
+<meta name="claude:search" content="Personal academic website of Debjyoti Banik, PhD student in integrated photonics at the University of Delaware. Opens on a live light simulation where visitors tune a ring resonator, directional coupler and grating coupler. Also has research, a filterable publication list, experience and contact details. White page with red and blue wave fields. Portfolio, homepage, CV site.">
+<meta name="description" content="Debjyoti Banik, PhD student at the University of Delaware, designs integrated photonic devices in silicon, silicon nitride and thin-film lithium niobate.">
+<meta property="og:title" content="Debjyoti Banik">
+<meta property="og:description" content="PhD student in integrated photonics, University of Delaware. Try the live light simulation.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b3fd6'/%3E%3Ccircle cx='16' cy='13' r='7' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M3 25h26' stroke='%23ff5a43' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:wght@400..700&family=Source+Sans+3:wght@400..700&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Debjyoti Banik","jobTitle":"Graduate Research Assistant","affiliation":{"@type":"CollegeOrUniversity","name":"University of Delaware"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Khulna University of Engineering & Technology"},"email":"mailto:debjyoti@udel.edu","knowsAbout":["Integrated photonics","Thin-film lithium niobate","Silicon photonics","Silicon nitride"],"sameAs":["https://orcid.org/0009-0001-1040-9593","https://scholar.google.com/citations?user=RNSQisUAAAAJ","https://www.linkedin.com/in/debjyotibanik/"]}
+</script>
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0a0c14);--ink:light-dark(#10152b,#eef0fa);--soft:light-dark(#4c5470,#aab1cb);
+  --line:light-dark(#d5daea,#2a3049);--pos:light-dark(#e5301b,#ff6b54);--neg:light-dark(#1b3fd6,#6f93ff);
+  --guide:light-dark(#dfe5fa,#1c2340);--edge:light-dark(#93a3dc,#4a5a99);
+  --band:light-dark(#1b3fd6,#14257a);--link:light-dark(#1b3fd6,#8fabff);--hot:light-dark(#cf2411,#ff7a65)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*,::before,::after{box-sizing:border-box}*{min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17.5px/1.55 "Source Sans 3","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,header b,.mail,.big b,.mats strong{font-family:"STIX Two Text",Georgia,"Times New Roman",serif}
+h1,h2{font-weight:600;line-height:1.06;letter-spacing:-.012em;text-wrap:balance}
+h1{font-size:clamp(44px,5.8vw,78px)}h2{font-size:clamp(34px,3.9vw,50px)}h3{font-size:21px;line-height:1.3;font-weight:650}
+a{color:var(--link);text-underline-offset:.18em;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--pos);outline-offset:3px;border-radius:4px}
+.gut{padding-left:max(5vw,18px,env(safe-area-inset-left,0px));padding-right:max(5vw,18px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin-inline:auto}
+.band{padding-block:clamp(56px,7vw,104px)}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:var(--bg);padding:10px}
+
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .in{display:flex;align-items:center;gap:24px;height:58px}
+header b{white-space:nowrap;font-weight:600;font-size:20px;margin-right:auto}header b a{color:inherit;text-decoration:none}
+header nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+header nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:8px}
+header nav a:hover{color:var(--hot)}
+
+.hero{position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:min(calc(100svh - 58px),820px)}
+.stage{position:relative;overflow:clip}
+.bench{position:absolute;inset:0;overflow:hidden;cursor:crosshair}
+.bench canvas{position:absolute;display:block;max-width:none}
+.bench span{position:absolute;font-size:14px;font-weight:600;color:var(--soft);transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none}
+@media(min-width:900px){.bench::after{content:"";position:absolute;left:0;top:0;width:62%;height:74%;pointer-events:none;background:radial-gradient(ellipse at 28% 34%,color-mix(in srgb,var(--bg) 90%,transparent) 35%,transparent 72%)}}
+.intro{position:relative;pointer-events:none;padding-top:clamp(32px,7vh,84px);padding-bottom:24px}
+.intro>.in>*{max-width:min(46%,560px)}
+.intro a{pointer-events:auto}
+.intro p{margin-top:20px;font-size:clamp(18px,1.5vw,21px);line-height:1.5}
+.links{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:22px;font-weight:600}
+.links a{padding-block:8px}
+
+.panel{position:relative;background:var(--bg);border-top:1px solid var(--line);padding-block:18px 20px}
+.panel .in{display:grid;grid-template-columns:auto minmax(0,1.1fr) minmax(0,1fr) auto;gap:14px 34px;align-items:center}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button,.play,.filters button{min-height:44px;padding:8px 16px;border-radius:99px;border:1.5px solid var(--line);background:none;font-weight:600}
+.tabs button:hover,.play:hover,.filters button:hover{border-color:var(--neg)}
+.tabs [aria-pressed=true],.filters [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.knob label{display:flex;justify-content:space-between;gap:12px;font-weight:600}
+output{font-variant-numeric:tabular-nums}
+input[type=range]{appearance:none;width:100%;height:32px;margin:0;background:none;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:var(--track,var(--line))}
+input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:var(--track,var(--line))}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:26px;height:26px;margin-top:-10px;border-radius:50%;background:var(--pos);border:4px solid var(--thumb,var(--bg));box-shadow:0 0 0 1.5px var(--pos)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--pos);border:4px solid var(--thumb,var(--bg));box-shadow:0 0 0 1.5px var(--pos)}
+.read{display:grid;gap:8px}
+.read div{display:grid;grid-template-columns:104px minmax(0,1fr) 48px;gap:10px;align-items:center;font-size:15px}
+.read i{height:10px;border-radius:9px;background:var(--line);overflow:hidden}.read i::before{content:"";display:block;height:100%;width:var(--p,0%);background:var(--neg);border-radius:9px}
+.read div:last-child i::before{background:var(--pos)}.read b{text-align:right;font-variant-numeric:tabular-nums}
+.read .ang{display:block;font-size:16px}.read .ang b{font-size:26px;margin-right:8px}
+.panel .what{grid-column:1/-1;color:var(--soft);font-size:15.5px;max-width:92ch}
+
+.about .in{display:grid;grid-template-columns:auto minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:start}
+.about .in:not(:has(.me)){grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.lab{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px clamp(24px,3vw,44px);align-items:end;margin-top:clamp(8px,1.5vw,24px)}
+.lab img{display:block;width:100%;height:auto;border-radius:14px}
+.lab figcaption{color:var(--soft);border-top:1px solid var(--line);padding-top:14px}.lab b{display:block;color:var(--ink);font-size:19px}
+.me img{display:block;width:clamp(180px,20vw,260px);height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;border:6px solid var(--guide)}
+.about p+p{margin-top:16px}.about .txt{max-width:64ch;font-size:19px}
+.about h2{margin-bottom:22px}
+.facts{display:grid;gap:16px;border-left:1px solid var(--line);padding-left:clamp(20px,2.4vw,36px)}
+.facts dt{color:var(--soft);font-size:15px}.facts dd{font-weight:600}
+
+.blue{background:var(--band);color:#fff;--line:#ffffff40;--soft:#d6defc;--link:#fff;--track:#ffffff55;--thumb:#fff}
+.blue :focus-visible{outline-color:#fff}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,80px);align-items:center}
+.lead{margin-top:20px;font-size:19px;max-width:60ch}
+.dev{margin-top:30px;display:grid;gap:14px}
+.dev li{display:grid;grid-template-columns:minmax(120px,11em) minmax(0,1fr);gap:18px;padding-top:14px;border-top:1px solid var(--line)}
+.dev span{color:var(--soft)}
+.toy svg{display:block;width:100%;height:auto;max-height:400px}
+.toy .ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin-top:8px}
+.toy button{min-height:44px;padding:8px 18px;border-radius:99px;border:1.5px solid #ffffff80;background:none;font-weight:600}
+.toy button[aria-pressed=true]{background:#fff;color:#1b3fd6;border-color:#fff}.toy button:disabled{opacity:.45;cursor:not-allowed}
+.toy label{display:inline-flex;gap:10px;align-items:center;min-height:44px;font-weight:600;cursor:pointer}
+.toy input{width:20px;height:20px;accent-color:#ff5a43}
+.toy p{text-align:center;margin:12px auto 0;max-width:46ch;min-height:3.2em}
+.mats{margin-top:clamp(56px,7vw,96px)}
+.mats .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:30px}
+.mats svg{display:block;width:100%;height:210px}
+.mats strong{display:block;font-size:40px;line-height:1.1;font-weight:600;margin:14px 0 2px}
+.mats p{color:var(--soft)}.mats .row p{margin-top:10px}
+
+.spr .two{align-items:start}
+#sprplot{display:block;width:100%;height:340px}
+.spr .knob{margin-top:14px}
+.big{display:flex;flex-wrap:wrap;gap:12px 44px;margin-top:28px}
+.big div{color:var(--soft)}.big b{display:block;color:var(--ink);font-size:46px;line-height:1.1;font-weight:600;font-variant-numeric:tabular-nums}
+.note{color:var(--soft);font-size:15px;margin-top:14px}
+
+.past{padding-top:0}
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:44px clamp(24px,3vw,48px);margin-top:36px}
+.trio svg{display:block;width:100%;max-width:420px;height:auto;margin-bottom:18px}
+.trio p{margin-top:8px;max-width:58ch}.trio small{display:block;margin-top:12px;font-size:15.5px;color:var(--soft)}
+.trio text{font-size:15px;fill:var(--soft)}
+.strip{fill:var(--guide);stroke:var(--edge)}.hole{fill:var(--bg);stroke:var(--edge)}.p{fill:var(--pos)}.n{fill:var(--neg)}
+.tick{fill:none;stroke:var(--edge)}.gold{fill:light-dark(#dba520,#e8b93f);stroke:light-dark(#8f6806,#8f6806)}
+.pull{fill:none;stroke:var(--pos);stroke-width:3}#pulltip path{fill:var(--pos)}
+#strain{touch-action:pan-y}#strain .grid{stroke:var(--line)}#strain .gap{fill:none;stroke:var(--neg);stroke-width:2}
+#strain circle{fill:var(--neg);stroke:var(--bg);stroke-width:2}#strain circle.on{fill:var(--pos)}
+#strain .val{font:600 30px "STIX Two Text",Georgia,serif;fill:var(--ink)}
+
+.pubs{border-top:1px solid var(--line)}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;align-items:center}
+.filters input{min-height:44px;font-size:16px;border:1.5px solid var(--line);border-radius:99px;background:none;padding:8px 18px;flex:1 1 200px;max-width:320px;margin-left:auto}
+#list{margin-top:26px}
+#list li{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:8px 26px;padding-block:22px;border-top:1px solid var(--line)}
+#list time{font-weight:680;font-size:19px;font-variant-numeric:tabular-nums}
+#list h3 a{color:var(--ink);text-decoration:none}#list h3 a:hover{color:var(--link);text-decoration:underline}
+#list p{color:var(--soft);margin-top:6px}#list p b{color:var(--ink);font-weight:680}#list em{font-style:normal;color:var(--ink);font-weight:600}
+#list button{align-self:start;min-height:44px;border:1.5px solid var(--line);border-radius:99px;background:none;padding:8px 16px;font-weight:600;font-size:15px;min-width:128px}
+#list button:hover{border-color:var(--neg)}
+
+.path{border-top:1px solid var(--line)}
+.path .cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(36px,6vw,96px);margin-top:36px}
+.track{position:relative;padding-left:38px;display:grid;gap:34px}
+.track::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:6px;border-radius:6px;background:var(--guide);box-shadow:0 0 0 1px var(--edge)}
+.track li{position:relative}
+.track li::before{content:"";position:absolute;left:-38px;top:4px;width:22px;height:22px;border-radius:50%;background:var(--bg);border:6px solid var(--neg)}
+.track li:first-child::before{border-color:var(--pos)}
+.track time,.track small{color:var(--soft);font-size:15.5px;display:block}.track p{margin-top:8px;max-width:62ch}
+.side h3{margin-bottom:10px}.side ul+h3{margin-top:32px}.side li{padding-block:9px;border-top:1px solid var(--line)}
+.side li span{color:var(--soft);display:block;font-size:15.5px}
+
+.end .in{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:end}
+.mail{display:inline-block;margin-top:24px;font-size:clamp(23px,3.4vw,44px);font-weight:600;line-height:1.15;overflow-wrap:anywhere}
+.end button{display:block;margin-top:20px;min-height:48px;padding:10px 22px;border-radius:99px;border:0;background:#fff;color:#1b3fd6;font-weight:680}
+.end address{font-style:normal}.end .links{flex-direction:column;gap:0;margin-top:18px}
+footer{background:var(--band);color:#d6defc;border-top:1px solid #ffffff33;padding-block:18px;font-size:15px}
+
+@media(max-width:1080px){.panel .in{grid-template-columns:minmax(0,1fr) auto}.tabs{grid-column:1}.play{grid-column:2;grid-row:1}.knob,.read{grid-column:1/-1}}
+@media(max-width:899px){
+  .hero{min-height:0}.bench{position:relative;inset:auto;height:clamp(300px,52vh,400px)}
+  .intro>.in>*{max-width:62ch}.intro{padding-block:36px 8px}
+  .about .in,.about .in:not(:has(.me)),.lab,.two,.path .cols,.end .in{grid-template-columns:minmax(0,1fr)}
+  .facts{border-left:0;padding-left:0;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+}
+@media(max-width:680px){
+  header .in{height:auto;flex-wrap:wrap;gap:0;padding-top:10px}header nav{width:100%;margin-inline:-12px}
+  html{scroll-padding-top:104px}
+  .mats .row{grid-template-columns:minmax(0,1fr);gap:36px}
+  #list li{grid-template-columns:minmax(0,1fr)}#list button{justify-self:start}.filters input{max-width:none;margin-left:0}
+  .dev li{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#about">Skip to content</a>
+<header class="gut"><div class="in">
+  <b><a href="#top">Debjyoti Banik</a></b>
+  <nav aria-label="Sections"><a href="#about">About</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<main id="top">
+<section class="hero" aria-label="Introduction and live simulation">
+  <div class="stage">
+    <div class="bench" id="bench" role="img" aria-label="Live simulation of light moving through a photonic chip"></div>
+    <div class="intro gut"><div class="in">
+      <h1>Debjyoti Banik</h1>
+      <p>I'm a PhD student at the University of Delaware. I design photonic chips that split, route and isolate light, using silicon, silicon nitride and thin-film lithium niobate.</p>
+      <div class="links"><a href="#publications">Publications</a><a href="https://scholar.google.com/citations?user=RNSQisUAAAAJ&amp;hl=en">Google Scholar</a><a href="#contact">Contact</a></div>
+    </div></div>
+  </div>
+  <div class="panel gut"><div class="in">
+    <div class="tabs" id="tabs" role="group" aria-label="Choose a device">
+      <button data-d="ring" aria-pressed="true">Ring resonator</button><button data-d="dc" aria-pressed="false">Directional coupler</button><button data-d="gc" aria-pressed="false">Grating coupler</button>
+    </div>
+    <div class="knob"><label for="knob"><span id="knobname">Laser wavelength</span><output id="knobval" for="knob">1550 nm</output></label><input id="knob" type="range" min="1500" max="1600" step="1" value="1550"></div>
+    <div class="read" id="read"></div>
+    <button class="play" id="play">Pause</button>
+    <p class="what" id="what"></p>
+  </div></div>
+</section>
+
+<section class="about band gut" id="about"><div class="in">
+  <!-- To change a picture, replace photo.jpg or lab.jpg next to this file. -->
+  <figure class="me"><img src="photo.jpg" alt="Portrait of Debjyoti Banik" width="260" height="260" onerror="this.closest('figure').remove()"></figure>
+  <div class="txt">
+    <h2>About me</h2>
+    <p>I'm a graduate research assistant in the <a href="https://sites.google.com/view/nanoeoeo/home">Lightwave Nanocomponents Group</a> in Electrical and Computer Engineering. I work on the building blocks of integrated photonics: isolators, circulators, grating couplers and directional couplers.</p>
+    <p>I came to Delaware from Bangladesh. I studied electrical and electronic engineering at Khulna University of Engineering &amp; Technology, where my thesis was on photonic crystal and plasmonic sensors. I then helped teach electromagnetics and programming at BRAC University.</p>
+  </div>
+  <dl class="facts">
+    <div><dt>Position</dt><dd>PhD student and graduate research assistant</dd></div>
+    <div><dt>Department</dt><dd>Electrical and Computer Engineering, University of Delaware</dd></div>
+    <div><dt>Interests</dt><dd>Integrated photonics, nonlinear optics, nanophotonics, optical sensors</dd></div>
+  </dl>
+  <figure class="lab"><img src="lab.jpg" alt="Optical table covered with microscopes, positioning stages, optical fibres, circuit boards and wiring" width="945" height="509" loading="lazy" onerror="this.closest('figure').remove()"><figcaption><b>My lab</b>An optical table with fibres, positioning stages and control electronics, at the University of Delaware.</figcaption></figure>
+</div></section>
+
+<section class="blue band gut" id="research"><div class="in">
+  <div class="two">
+    <div>
+      <h2>Controlling where light goes on a chip</h2>
+      <p class="lead">A laser is easily disturbed by its own reflections, and light in an ordinary waveguide travels equally well both ways. I design devices that decide which way it goes and how much of it goes there.</p>
+      <ul class="dev">
+        <li><b>Isolators</b><span>Let light through one way and block it on the way back.</span></li>
+        <li><b>Circulators</b><span>Pass light from each port to the next one, in a fixed order.</span></li>
+        <li><b>Grating couplers</b><span>Move light between an optical fibre and the chip.</span></li>
+        <li><b>Directional couplers</b><span>Split light between two waveguides in a chosen ratio.</span></li>
+      </ul>
+    </div>
+    <div class="toy">
+      <svg id="circ" viewBox="0 0 460 380" role="img" aria-label="Diagram of a three-port circulator"></svg>
+      <div class="ctl" id="ports" role="group" aria-label="Send light into a port"><button data-p="0" aria-pressed="true">Into port 1</button><button data-p="1" aria-pressed="false">Into port 2</button><button data-p="2" aria-pressed="false">Into port 3</button></div>
+      <div class="ctl"><label for="iso"><input type="checkbox" id="iso"> Use it as an isolator</label></div>
+      <p id="circtext" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="mats">
+    <h2>Three materials, three ways to hold light</h2>
+    <p class="lead">Each curve is the calculated shape of 1550 nm light in a thin film with glass on both sides, all on the same scale.</p>
+    <div class="row" id="mats"></div>
+  </div>
+</div></section>
+
+<section class="spr band gut" id="sensing"><div class="in two">
+  <div>
+    <h2>Earlier work: sensing with light</h2>
+    <p class="lead">Before Delaware I designed surface plasmon resonance (SPR) sensors. Light hits a thin metal film, and at one angle the metal absorbs it. That angle shifts when the liquid on the other side changes, so a dip in reflected light can reveal what is in the sample.</p>
+    <p class="lead">My papers apply this to formalin, uric acid and <i>E. coli</i>. Move the slider to change the sample.</p>
+    <div class="big"><div><b id="dip">0°</b>angle of the dip</div><div><b id="shift">0°</b>shift from water</div></div>
+  </div>
+  <div>
+    <svg id="sprplot" role="img" aria-label="Reflected light against angle for an SPR sensor"></svg>
+    <div class="knob"><label for="ri"><span>Refractive index of the sample</span><output id="rival" for="ri">1.345</output></label><input id="ri" type="range" min="1.33" max="1.37" step="0.001" value="1.345"></div>
+    <p class="note">Textbook model: glass prism, 50 nm silver film, 633 nm light. It is not a result from my papers.</p>
+  </div>
+</div></section>
+
+<section class="past band gut" id="earlier"><div class="in">
+  <h2>Three earlier studies</h2>
+  <p class="lead">All three are simulation studies from my time in Bangladesh.</p>
+  <ul class="trio">
+    <li>
+      <svg viewBox="0 0 360 210" role="img" aria-label="Drawing of a silicon strip with five holes on each side of a central gap, where the light collects">
+        <rect class="strip" x="6" y="82" width="348" height="36"/>
+        <g class="hole"><circle cx="37.5" cy="100" r="10.8"/><circle cx="67.5" cy="100" r="10.8"/><circle cx="97.5" cy="100" r="10.8"/><circle cx="127.5" cy="100" r="10.8"/><circle cx="157.5" cy="100" r="10.8"/><circle cx="202.5" cy="100" r="10.8"/><circle cx="232.5" cy="100" r="10.8"/><circle cx="262.5" cy="100" r="10.8"/><circle cx="292.5" cy="100" r="10.8"/><circle cx="322.5" cy="100" r="10.8"/></g>
+        <g class="p"><ellipse cx="168" cy="100" rx="10" ry="16"/><ellipse cx="222" cy="100" rx="10" ry="13" opacity=".42"/><ellipse cx="108" cy="100" rx="10" ry="11" opacity=".18"/></g>
+        <g class="n"><ellipse cx="192" cy="100" rx="10" ry="16"/><ellipse cx="138" cy="100" rx="10" ry="13" opacity=".42"/><ellipse cx="252" cy="100" rx="10" ry="11" opacity=".18"/></g>
+        <path class="tick" d="M180 56V78M292.5 122V144"/>
+        <text x="180" y="46" text-anchor="middle">Light collects in the gap</text><text x="292.5" y="162" text-anchor="middle">Sample fills the holes</text>
+      </svg>
+      <h3>A nanobeam sensor for cells</h3>
+      <p>A row of holes in a silicon strip traps light in the gap at its centre. When the sample in the holes changes, the trapped wavelength shifts. We modelled six kinds of cancer cell and found shifts of up to 274 nm per unit of refractive index.</p>
+      <small>First author. Presented at ICERIE 2025.</small>
+    </li>
+    <li>
+      <svg viewBox="0 0 360 210" role="img" aria-label="Drawing of four gold spheres at the corners of a square, 1300 nanometres apart, with arrows pointing to the centre">
+        <defs><marker id="pulltip" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs>
+        <g class="gold"><circle cx="115" cy="30" r="10"/><circle cx="245" cy="30" r="10"/><circle cx="115" cy="160" r="10"/><circle cx="245" cy="160" r="10"/></g>
+        <path class="pull" marker-end="url(#pulltip)" d="M128 39L158 60"/><path class="pull" marker-end="url(#pulltip)" d="M232 39L202 60"/><path class="pull" marker-end="url(#pulltip)" d="M128 151L158 130"/><path class="pull" marker-end="url(#pulltip)" d="M232 151L202 130"/>
+        <path class="tick" d="M115 176V186M245 176V186M115 181H245"/><text x="180" y="202" text-anchor="middle">1300 nm</text>
+      </svg>
+      <h3>Pulling gold spheres together with light</h3>
+      <p>Four gold spheres in water scatter light onto each other. Between 630 and 700 nm, plain unfocused light pulls all four towards the centre, with a force on each of up to 57 fN along one axis.</p>
+      <small><a href="https://doi.org/10.1109/QPAIN66474.2025.11171907">Read the QPAIN 2025 paper</a></small>
+    </li>
+    <li>
+      <svg id="strain" viewBox="0 0 360 210"></svg>
+      <h3>Tuning a solar material by strain</h3>
+      <p>Ba₃PCl₃ is a lead-free candidate for solar cells. We calculated that squeezing its crystal by 6% narrows the band gap to 0.45 eV, and stretching it by 4% widens the gap to 1.28 eV. Tap or point at the chart to read each value.</p>
+      <small>First author. <a href="https://doi.org/10.1109/EICT68394.2025.11355522">Read the EICT 2025 paper</a></small>
+    </li>
+  </ul>
+</div></section>
+
+<section class="pubs band gut" id="publications"><div class="in">
+  <div class="top"><h2>Publications</h2><div class="big" id="counts" style="margin:0"></div></div>
+  <div class="filters" id="filters" role="group" aria-label="Filter publications"></div>
+  <ol id="list"></ol>
+  <p class="note" id="none" hidden>No papers match that search.</p>
+</div></section>
+
+<section class="path band gut" id="experience"><div class="in">
+  <h2>Experience and education</h2>
+  <div class="cols">
+    <ol class="track">
+      <li><time>Fall 2026 to Present</time><h3>Graduate Research Assistant, University of Delaware</h3><small>Lightwave Nanocomponents Group, Electrical and Computer Engineering</small><p>Integrated photonic devices on silicon, silicon nitride and thin-film lithium niobate.</p></li>
+      <li><time>Oct 2025 to Mar 2026</time><h3>Teaching Assistant, BRAC University</h3><small>Electrical and Electronic Engineering, Bangladesh</small><p>Tutorials in Electromagnetic Fields and Waves and in Computer Programming, for six sections and about 180 students.</p></li>
+      <li><time>Jan 2024 to May 2025</time><h3>Research training, Mahdy Research Academy</h3><small>With Dr. Mahdy Rahman Chowdhury, North South University</small><p>Electromagnetic theory and optical manipulation.</p></li>
+      <li><time>Jan 2020 to Sep 2025</time><h3>BSc in Electrical and Electronic Engineering, KUET</h3><small>Khulna University of Engineering &amp; Technology, Bangladesh. CGPA 3.78 of 4.00, top 15% of the class</small><p>Thesis with Dr. Mohammad Shaifur Rahman: optimising nanophotonic and plasmonic resonators for refractive index sensing.</p></li>
+    </ol>
+    <div class="side">
+      <h3>Awards</h3>
+      <ul><li>Dean's Award<span>KUET, first and fourth year</span></li><li>Board Scholarships<span>Higher Secondary and Secondary School Certificate</span></li></ul>
+      <h3>Tools</h3>
+      <ul><li>Photonics simulation<span>Ansys Lumerical, COMSOL Multiphysics, MEEP</span></li><li>Programming<span>Python, MATLAB, Simulink, C, C++</span></li><li>Materials modelling<span>Materials Studio (DFT)</span></li></ul>
+      <h3>Talk</h3>
+      <ul><li>One Dimensional Photonic Crystal Nanobeam Cavity for Refractive Index-based Bio-Sensing Applications<span>ICERIE 2025, SUST, Sylhet, April 2025</span></li></ul>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<section class="end blue band gut" id="contact"><div class="in">
+  <div><h2>Get in touch</h2><a class="mail" href="mailto:debjyoti@udel.edu">debjyoti@udel.edu</a><button id="copy">Copy email address</button></div>
+  <div>
+    <address>243 DuPont Hall<br>University of Delaware<br>Newark, DE 19716, USA</address>
+    <div class="links"><a href="https://scholar.google.com/citations?user=RNSQisUAAAAJ&amp;hl=en">Google Scholar</a><a href="https://orcid.org/0009-0001-1040-9593">ORCID 0009-0001-1040-9593</a><a href="https://www.linkedin.com/in/debjyotibanik/">LinkedIn</a><a href="mailto:debbanik00@gmail.com">debbanik00@gmail.com</a></div>
+  </div>
+</div></section>
+<footer class="gut"><div class="in">Debjyoti Banik, University of Delaware</div></footer>
+
+<script src="publications.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
