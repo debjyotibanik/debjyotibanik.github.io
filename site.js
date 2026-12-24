@@ -1,6 +1,16 @@
 const $ = s => document.querySelector(s);
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+/* Dark/light button: follows the visitor's system until they choose, then remembers the choice. */
+{
+  const root = document.documentElement, system = matchMedia("(prefers-color-scheme: dark)"), button = $("#mode");
+  const sun = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>';
+  const moon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.4 8.4 0 0 1 9.4 4a8.4 8.4 0 1 0 10.6 10.6z"/></svg>';
+  const dark = () => root.dataset.theme ? root.dataset.theme === "dark" : system.matches;
+  const draw = () => { const d = dark(); button.innerHTML = d ? sun : moon; button.title = d ? "Light mode" : "Dark mode"; button.setAttribute("aria-label", d ? "Switch to light mode" : "Switch to dark mode"); };
+  button.onclick = () => { root.dataset.theme = dark() ? "light" : "dark"; try { localStorage.setItem("theme", root.dataset.theme); } catch {} draw(); };
+  system.addEventListener("change", draw); button.hidden = false; draw();
+}
 /* ------------------------------------------------------------------ *
  * 1. Live chip: 2D Maxwell solver (E field out of the plane)
  *    u_tt = (c/n)^2 lap(u), solved for a complex field so the page can

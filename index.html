@@ -16,6 +16,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Debjyoti Banik","jobTitle":"Graduate Research Assistant","affiliation":{"@type":"CollegeOrUniversity","name":"University of Delaware"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Khulna University of Engineering & Technology"},"email":"mailto:debjyoti@udel.edu","knowsAbout":["Integrated photonics","Thin-film lithium niobate","Silicon photonics","Silicon nitride"],"sameAs":["https://orcid.org/0009-0001-1040-9593","https://scholar.google.com/citations?user=RNSQisUAAAAJ","https://www.linkedin.com/in/debjyotibanik/"]}
 </script>
+<script>try{const t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch{}</script>
 <style>
 :root{color-scheme:light dark;
   --bg:light-dark(#ffffff,#0a0c14);--ink:light-dark(#10152b,#eef0fa);--soft:light-dark(#4c5470,#aab1cb);
@@ -44,6 +45,8 @@ header b{white-space:nowrap;font-weight:600;font-size:20px;margin-right:auto}hea
 header nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 header nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:8px}
 header nav a:hover{color:var(--hot)}
+.mode{flex:none;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--ink)}.mode:hover{color:var(--hot)}.mode[hidden]{display:none}
+.mode svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
 .hero{position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:min(calc(100svh - 58px),820px)}
 .stage{position:relative;overflow:clip}
@@ -165,7 +168,7 @@ footer{background:var(--band);color:#d6defc;border-top:1px solid #ffffff33;paddi
   .facts{border-left:0;padding-left:0;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 }
 @media(max-width:680px){
-  header .in{height:auto;flex-wrap:wrap;gap:0;padding-top:10px}header nav{width:100%;margin-inline:-12px}
+  header .in{height:auto;flex-wrap:wrap;gap:0;padding-top:4px}header nav{order:1;width:100%;margin-inline:-12px}.mode{margin-right:-11px}
   html{scroll-padding-top:104px}
   .mats .row{grid-template-columns:minmax(0,1fr);gap:36px}
   #list li{grid-template-columns:minmax(0,1fr)}#list button{justify-self:start}.filters input{max-width:none;margin-left:0}
@@ -179,6 +182,7 @@ footer{background:var(--band);color:#d6defc;border-top:1px solid #ffffff33;paddi
 <header class="gut"><div class="in">
   <b><a href="#top">Debjyoti Banik</a></b>
   <nav aria-label="Sections"><a href="#about">About</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+  <button class="mode" id="mode" hidden></button>
 </div></header>
 
 <main id="top">
